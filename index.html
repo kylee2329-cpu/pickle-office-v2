@@ -124,6 +124,14 @@
   .ptag .pdot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
   .ptag .ptask { font-size: 13px; font-weight: 700; color: #2f6b43; background: #e4f2e8; padding: 2px 6px; border-radius: 999px; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bi { width: 22px; height: 11px; flex: none; display: inline-block; vertical-align: -1px; }
+  /* 좁은 화면 — 이름표를 줄여 사무실·휴게실 사람들이 서로 가리지 않게 한다. */
+  @media (max-width: 560px) {
+    .ptag { font-size: 11px; padding: 1px 6px 1px 2px; gap: 3px; border-width: 1px; }
+    .ptag .pmark { width: 14px; height: 14px; border-radius: 4px; }
+    .ptag .pco { font-size: 11px; padding: 2px 4px; border-radius: 4px; }
+    .ptag .ptask { font-size: 10px; padding: 1px 5px; max-width: 62px; }
+    .ptag .pdot { width: 5px; height: 5px; }
+  }
   /* 말풍선 층 — 사람 위에 따로 그려 겹침·잘림·이름 가림을 피한다. */
   .bubble-layer { position: absolute; inset: 0; pointer-events: none; z-index: 200; }
   .bub { position: absolute; width: 150px; max-width: 46%; padding: 5px 9px; background: #fffdf8; color: var(--brown-dark); border: 1px solid #e3d5bf; border-radius: 12px; box-shadow: 0 2px 8px rgba(80, 60, 30, .16); font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.25; text-align: left; pointer-events: auto; cursor: pointer; padding: 5px 9px; }
