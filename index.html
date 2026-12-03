@@ -1387,7 +1387,7 @@
           api.list('list', v.비서목록 || [], 6, function (p) {
             return '<div class="s-row"><span class="s-chip' + (p.state === '일하는중' ? ' now' : '') + '">' + api.esc(p.state) + '</span>'
               + '<span class="s-main">' + api.esc(p.name) + (p.task ? '<span class="s-note"> · ' + api.esc(p.task) + '</span>' : '') + '</span>'
-              + '<span class="s-who">' + (p.battery === '?' ? '한도 모름' : api.esc(p.battery) + '%') + ' · ' + api.when(p.ts) + '</span></div>';
+              + '<span class="s-who">' + (hasQuota(p.battery) ? api.esc(p.battery) + '% · ' : '') + api.when(p.ts) + '</span></div>';
           });
           api.empty('empty', '아직 비서가 없어요.', !(v.비서목록 || []).length);
           api.show('list', !!(v.비서목록 || []).length);
@@ -3746,6 +3746,13 @@
     return out;
   }
 
+  // 12/03 대표 — 한도 모름('?')은 화면에 적지 않는다. 실제 숫자가 있을 때만 배터리를 그린다.
+  function hasQuota(value) {
+    if (value == null || value === '' || value === '?') return false;
+    var n = Number(value);
+    return n >= 0 && isFinite(n);
+  }
+
   function batteryClass(value) {
     if (value == null || value === '' || value === '?') return 'q';
     var n = Number(value);
@@ -5465,12 +5472,17 @@
     for (var i = 0; i < list.length; i++) {
       var p = list[i];
       var pair = spritePair(p);
+      // 12/03 — 한도를 모르는 피클에게는 배터리 표시를 아예 달지 않는다(단골 표시는 그대로).
+      var quota = hasQuota(p.battery);
+      var badge = p.guest
+        ? '<span class="pb">단골</span>'
+        : (quota ? '<span class="pb ' + batteryClass(p.battery) + '">' + battIcon(p.battery) + batteryText(p.battery) + '</span>' : '');
       html += '<button class="pcard" type="button" data-open="' + esc(p.name) + '">'
         + '<img class="ava" src="' + pair.stand + '" alt="">'
         + '<span><span class="pn">' + esc(p.name) + '</span>'
         + '<span class="ps">' + (STATE_LABELS[p.state] || p.state) + ' · ' + minutesAgo(p.ts) + '분 전</span>'
         + '<span class="ps">' + esc(p.task || '일 이름 아직 없음') + '</span></span>'
-        + '<span class="pb ' + batteryClass(p.battery) + '">' + (p.guest ? '단골' : battIcon(p.battery) + batteryText(p.battery)) + '</span>'
+        + badge
         + '</button>';
     }
     html += '</div>';
